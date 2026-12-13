@@ -141,3 +141,63 @@ Route di luar daftar menampilkan halaman 404.
 ![tambah barang](screenshoot/tambah-barang.png)
 ### Halaman 404
 ![404](screenshoot/404.png)
+
+## Praktikum 11: Autentikasi dan Manajemen Sesi PHP
+
+### Konfigurasi Database
+- Database: `latihan_oop`
+- Atur koneksi di `config.php`
+
+### Perubahan Skema Tabel `users`
+```sql
+ALTER TABLE users
+  ADD COLUMN password_hash VARCHAR(255) NOT NULL,
+  ADD COLUMN role VARCHAR(20) NOT NULL DEFAULT 'user';
+ALTER TABLE users ADD UNIQUE (email);
+```
+Kolom: id, nama, email (unique), password_hash, role.
+
+### Daftar Route
+| Route | Keterangan | Akses |
+|---|---|---|
+| /auth/register | Registrasi | Publik |
+| /auth/login | Login | Publik |
+| /auth/logout | Logout | Login |
+| /auth/profil | Profil pengguna | Login |
+| /dashboard/index | Dashboard | Login |
+| /admin/kelola | Kelola (admin) | Role admin |
+| /artikel/tambah, ubah, hapus | CRUD artikel | Login |
+| /barang/tambah, ubah, hapus | CRUD barang | Login |
+
+### Akun Uji
+- User: `budi@example.com` (password diatur sendiri saat registrasi, minimal 8 karakter)
+- Admin: ubah role lewat phpMyAdmin:
+  `UPDATE users SET role = 'admin' WHERE email = 'budi@example.com';`
+
+### Cara Menjalankan
+1. Jalankan Apache dan MySQL di XAMPP.
+2. Taruh project di `htdocs/lab10_php_oop`.
+3. Jalankan SQL perubahan tabel `users` di phpMyAdmin.
+4. Buka `http://localhost/lab10_php_oop/auth/register`.
+
+### Kendala dan Solusi
+1. **Parse error di index.php**: keterangan `← BARU` ikut tertempel ke kode. Solusi: hapus teks itu, sisakan hanya kode PHP.
+2. **Menu sidebar dan header tidak tampil**: file belum disimpan sehingga server membaca versi lama. Solusi: simpan semua file (Save All) lalu refresh dengan Ctrl + F5.
+
+### Screenshoot
+
+### 1. Struktur Direktori
+![!](screenshoot1.png)
+![!](screenshoot2.png)
+### 2. Registrasi
+![!](screenshoot3.png)
+### 4. phpMyAdmin
+![!](screenshoot4.png)
+### 5. Login
+![!](screenshoot5.png)
+### 6. Dashboard
+![!](screenshoot6.png)
+### 7. 403
+![!](screenshoot8.png)
+### 8. Halaman Admin
+![!](screenshoot9.png)
