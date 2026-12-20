@@ -67,21 +67,22 @@ CREATE TABLE data_barang (
 ```
 
 ## Struktur Folder
+```
 lab10_php_oop/
 ├── .htaccess
 ├── config.php
 ├── index.php
 ├── class/
-│ ├── Database.php
-│ └── Form.php
+│   ├── Database.php
+│   └── Form.php
 ├── module/
-│ ├── artikel/ (index, tambah, ubah, hapus)
-│ └── barang/ (index, tambah, ubah, hapus)
+│   ├── artikel/   (index, tambah, ubah, hapus)
+│   └── barang/    (index, tambah, ubah, hapus)
 └── template/
-├── header.php
-├── sidebar.php
-└── footer.php
-
+    ├── header.php
+    ├── sidebar.php
+    └── footer.php
+```
 
 ## Daftar Route
 | URL | Fungsi |
@@ -124,12 +125,12 @@ Route di luar daftar menampilkan halaman 404.
 ### MySQL
 ![table SQL](screenshoot/table-user.png)
 ### 4. Penggunaan form input
-![form input](sCreenshoot/form-input.png)
+![form input](screenshoot/form-input.png)
 ![berhasil input](screenshoot/terima.png)
 ![percobaan input](screenshoot/percobaan-input.png)
 ### 5. Koneksi Database
 ![tes koneksi](screenshoot/tes-db.png)
-### CRUD Artikel 
+### CRUD Artikel
 ![daftar artikel](screenshoot/artikel-daftar.png)
 ![tambah artikel](screenshoot/artikel%20tambah.png)
 ![ubah artikel](screenshoot/artikel%20ubah.png)
@@ -141,6 +142,8 @@ Route di luar daftar menampilkan halaman 404.
 ![tambah barang](screenshoot/tambah-barang.png)
 ### Halaman 404
 ![404](screenshoot/404.png)
+
+---
 
 ## Praktikum 11: Autentikasi dan Manajemen Sesi PHP
 
@@ -185,19 +188,99 @@ Kolom: id, nama, email (unique), password_hash, role.
 2. **Menu sidebar dan header tidak tampil**: file belum disimpan sehingga server membaca versi lama. Solusi: simpan semua file (Save All) lalu refresh dengan Ctrl + F5.
 
 ### Screenshoot
-
 ### 1. Struktur Direktori
-![!](screenshoot1.png)
-![!](screenshoot2.png)
+![Struktur Direktori](screenshoot/screenshoot1.png)
+![Struktur Direktori](screenshoot/screenshoot2.png)
 ### 2. Registrasi
-![!](screenshoot3.png)
-### 4. phpMyAdmin
-![!](screenshoot4.png)
-### 5. Login
-![!](screenshoot5.png)
-### 6. Dashboard
-![!](screenshoot6.png)
-### 7. 403
-![!](screenshoot8.png)
-### 8. Halaman Admin
-![!](screenshoot9.png)
+![registrasi](screenshoot/screenshoot3.png)
+### 3. phpMyAdmin
+![phpmyadmin](screenshoot/screenshoot4.png)
+### 4. Login
+![login](screenshoot/screenshoot5.png)
+### 5. Dashboard
+![dashboard](screenshoot/screenshoot6.png)
+### 6. 403
+![403](screenshoot/screenshoot7.png)
+### 7. Halaman Admin
+![admin](screenshoot/screenshoot8.png)
+
+---
+
+## Praktikum 12: Integrasi API dan Web Dinamis
+
+Pengembangan lanjutan project Praktikum 10 dan 11. Ditambahkan endpoint REST API sederhana untuk data artikel, dengan respons JSON dan pemanggilan memakai Fetch API (AJAX).
+
+### Struktur tambahan
+- `api/artikel.php` : endpoint API artikel
+- `assets/js/artikel-api.js` : JavaScript Fetch (ambil dan kirim data)
+- `module/artikel/api-demo.php` : halaman demo pemanggil API
+- `class/Database.php` : ditambah method `getAllArticles()` dan `insertArticle()`
+
+### Endpoint
+URL: `http://localhost/lab10_php_oop/api/artikel.php`
+
+| Method | Fungsi | Autentikasi |
+|---|---|---|
+| GET | Mengambil daftar artikel | Tidak perlu |
+| POST | Menambah artikel baru | Wajib login |
+
+Method selain GET dan POST dibalas status 405.
+
+### Format request (POST)
+Header: `Content-Type: application/json`
+
+```json
+{"judul": "Belajar REST API", "isi": "REST API adalah ..."}
+```
+
+### Format response
+
+Sukses GET (200):
+```json
+{"success": true, "data": [{"id": 1, "judul": "...", "isi": "..."}]}
+```
+
+Sukses POST (201):
+```json
+{"success": true, "message": "Artikel berhasil ditambahkan", "id": 1}
+```
+
+Gagal:
+```json
+{"success": false, "message": "Silakan login terlebih dahulu"}
+```
+
+| Status | Kondisi |
+|---|---|
+| 200 | GET berhasil |
+| 201 | POST berhasil |
+| 400 | Judul atau isi kosong |
+| 401 | POST tanpa login |
+| 405 | Method tidak diizinkan |
+| 500 | Kesalahan server (pesan umum) |
+
+### Cara menjalankan
+1. Jalankan Apache dan MySQL (XAMPP).
+2. Letakkan project di `htdocs/lab10_php_oop`.
+3. Pastikan database `latihan_oop` dan tabel `artikel` tersedia.
+4. Buka halaman demo: `http://localhost/lab10_php_oop/index.php/artikel/api-demo`.
+5. Login terlebih dahulu untuk mengirim artikel baru lewat form.
+
+### Kendala dan debugging
+- Endpoint mengembalikan 500 dengan pesan `Cannot access protected property Database::$conn` di error.log Apache. Penyebabnya, properti `$conn` pada class Database bersifat protected sehingga tidak bisa diakses langsung dari endpoint. Solusinya menambahkan method publik `getAllArticles()` dan `insertArticle()` di `Database.php`, lalu memanggilnya dari endpoint (enkapsulasi tetap terjaga).
+- Halaman demo awalnya tidak ditemukan karena route belum didaftarkan. Solusinya menambahkan `artikel/api-demo` ke daftar `$routes` di `index.php`.
+- Alamat awal `localhost/Lab10Web/...` menghasilkan Not Found karena nama folder di htdocs adalah `lab10_php_oop`. Prefix URL di kode disesuaikan dengan nama folder tersebut.
+
+### Screenshoot
+#### 1. JSON endpoint
+![json endpoint](screenshoot/api-json.png)
+#### 2. Network GET (200)
+![get 200](screenshoot/api-get-200.png)
+#### 3. Network POST (201)
+![post 201](screenshoot/api-post-201.png)
+#### 4. POST tanpa login (401)
+![401](screenshoot/api-401.png)
+#### 5. Data tersimpan di phpMyAdmin
+![phpmyadmin](screenshoot/api-phpmyadmin.png)
+#### 6. Input tidak valid (400)
+![400](screenshoot/api-400.png)
