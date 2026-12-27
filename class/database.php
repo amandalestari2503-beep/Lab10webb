@@ -155,4 +155,31 @@ class Database
         $stmt->bind_param("ssss", $nama, $email, $passwordHash, $role);
         return $stmt->execute();
     }
+
+        public function getAllArticles()
+    {
+        $sql = "SELECT id, judul, isi FROM artikel ORDER BY id DESC";
+        $result = $this->conn->query($sql);
+
+        $data = [];
+        while ($row = $result->fetch_assoc()) {
+            $data[] = $row;
+        }
+        return $data;
+    }
+
+        public function insertArticle($judul, $isi)
+    {
+        $stmt = $this->conn->prepare(
+            'INSERT INTO artikel (judul, isi) VALUES (?, ?)'
+        );
+        $stmt->bind_param('ss', $judul, $isi);
+
+        if ($stmt->execute()) {
+            return $stmt->insert_id;
+        }
+        return false;
+    }
+
+    public function getConnection() { return $this->conn; }
 }

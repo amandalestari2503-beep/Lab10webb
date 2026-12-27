@@ -17,6 +17,7 @@ $routes = [
     "artikel/tambah"  => __DIR__ . "/module/artikel/tambah.php",
     "artikel/ubah"    => __DIR__ . "/module/artikel/ubah.php",
     "artikel/hapus"   => __DIR__ . "/module/artikel/hapus.php",
+    "artikel/api-demo" => __DIR__ . "/module/artikel/api-demo.php",
 
     "barang/index"    => __DIR__ . "/module/barang/index.php",
     "barang/tambah"   => __DIR__ . "/module/barang/tambah.php",
@@ -38,6 +39,9 @@ $routes = [
 ];
 
 $protectedRoutes = [
+    "artikel/index",
+    "barang/index",
+    "dashboard/index",
     "dashboard/index",
     "auth/profil",
     "admin/kelola",
